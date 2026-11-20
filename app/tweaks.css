@@ -1,0 +1,56 @@
+/* Variants for the local TweakPanel. Inert on the live site: these only match
+   when the panel sets data-tw-* on <html>, and the panel never renders there. */
+
+/* Width */
+html[data-tw-w="1240"] .container { width: min(1240px, 100% - 40px); }
+html[data-tw-w="1360"] .container { width: min(1360px, 100% - 40px); }
+html[data-tw-w="wide"] .container { width: min(1480px, 92vw); }
+
+/* Light color: recolors the glow */
+html[data-tw-light] .ph-glow {
+  background:
+    radial-gradient(42% 46% at 72% 30%, var(--tw-g1), transparent 70%),
+    radial-gradient(30% 34% at 88% 62%, var(--tw-g2), transparent 70%),
+    radial-gradient(36% 40% at 18% 8%, var(--tw-g3), transparent 70%);
+}
+html[data-tw-light="peri"]  { --tw-g1: rgba(108,124,255,.22); --tw-g2: rgba(56,189,208,.10); --tw-g3: rgba(160,120,255,.08); }
+html[data-tw-light="teal"]  { --tw-g1: rgba(45,212,191,.20); --tw-g2: rgba(56,140,255,.12); --tw-g3: rgba(45,212,191,.07); --p-accent: #5eead4; }
+html[data-tw-light="amber"] { --tw-g1: rgba(255,170,90,.18); --tw-g2: rgba(255,110,90,.09); --tw-g3: rgba(255,200,120,.06); --p-accent: #ffb86b; }
+html[data-tw-light="mono"]  { --tw-g1: rgba(255,255,255,.10); --tw-g2: rgba(255,255,255,.04); --tw-g3: rgba(255,255,255,.04); --p-accent: #e6e8ee; }
+
+/* Background */
+html[data-tw-bg="flat"] .ph-glow { display: none; }
+html[data-tw-bg="navy"] .ph-hero { background: linear-gradient(180deg, #0b1020 0%, #07080b 100%); }
+html[data-tw-bg="navy"] .ph-glow { opacity: .55; }
+html[data-tw-bg="dots"] .ph-hero {
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+html[data-tw-bg="dots"] .ph-glow { opacity: .7; }
+
+/* Buttons */
+html[data-tw-btn="accent"] .pbtn-primary { background: var(--p-accent); color: #0a0b0e; }
+html[data-tw-btn="accent"] .pbtn-primary:hover { background: #fff; }
+html[data-tw-btn="square"] .pbtn { border-radius: 10px; }
+html[data-tw-btn="outline"] .pbtn-primary { background: transparent; color: var(--p-ink); box-shadow: inset 0 0 0 1.5px var(--p-ink); }
+html[data-tw-btn="outline"] .pbtn-primary:hover { background: var(--p-surface-2); }
+
+/* Headline */
+html[data-tw-h1="big"] .ph-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.4rem); }
+html[data-tw-h1="small"] .ph-hero h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
+
+/* Panel */
+.tw { position: fixed; top: 76px; right: 12px; z-index: 1000; width: 260px; font: 13px/1.4 "Geist Sans", system-ui, sans-serif; color: #e6e8ee; background: rgba(13,15,20,.94); border: 1px solid #2a2f39; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.5); backdrop-filter: blur(8px); }
+.tw-closed { width: auto; }
+.tw button { font: inherit; color: inherit; cursor: pointer; }
+.tw-toggle { width: 100%; padding: 8px 12px; background: none; border: 0; border-bottom: 1px solid #1d2129; text-align: left; font-weight: 600; }
+.tw-closed .tw-toggle { border-bottom: 0; }
+.tw-body { padding: 10px 12px 12px; max-height: calc(100vh - 140px); overflow: auto; }
+.tw-group { margin-bottom: 10px; }
+.tw-group p { margin: 0 0 5px; color: #8b93a0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.tw-opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.tw-opts button { padding: 4px 8px; border-radius: 6px; background: #12151b; border: 1px solid #2a2f39; }
+.tw-opts button.on { background: #e6e8ee; color: #0a0b0e; border-color: #e6e8ee; }
+.tw-foot { display: flex; gap: 6px; margin-top: 6px; }
+.tw-foot button { flex: 1; padding: 6px; border-radius: 6px; background: #1d2129; border: 1px solid #2a2f39; }
+@media (max-width: 600px) { .tw { width: 220px; } }

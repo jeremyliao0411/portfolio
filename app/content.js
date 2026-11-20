@@ -120,14 +120,15 @@ export const experience = {
       when: "Jun 2026 – Oct 2026",
       where: "Los Angeles, CA",
       problem:
-        "Products arrived through four freight routes, each with its own costs. Nobody knew what a product really cost once it landed, so prices and reorders were set by feel.",
+        "The team knew margins were off but not why. The same product could be costed three different ways depending on who did the math, so they needed one cost number everyone could trust.",
       did: [
-        "Rebuilt landed cost and fixed costing errors, including a labeling fee the old sheet counted twice",
-        "Found 53% of inventory capital in dead or overstocked products, while 94 products selling 20+ units a quarter stocked out",
-        "Built one Shopify-connected pricing system (Apps Script, Admin API) used by sourcing, finance and marketing",
+        "Traced the gap to the inputs: air freight left out packaging, air and ocean were costed the same way even though one bills by weight and the other by volume, and the old sheet counted a labeling fee twice",
+        "Built one Shopify-connected pricing system across four freight routes that sourcing, finance and marketing run on their own",
+        "Tested whether selling out means a product is good: two items that both sold out were 12× apart in how fast they paid back their inventory, so I ranked products by GMROI instead",
+        "Followed my price increases to checkout: on average only about 60% of the list-price increase reached what customers paid, because discounts grew alongside",
       ],
       result:
-        "I recommended price increases on 23 products, and their gross margin rose from 48.8% to 53.5% (paired t-test, p < 0.001). The pricing system was still in use after I left.",
+        "On the 23 products I recommended raising, gross margin went from 48.8% to 53.5%. The 173 hero products I flagged earned over 30% of gross margin on under 12% of inventory capital. The system is still in use after I left.",
       tags: ["ShopifyQL", "Apps Script", "Shopify Admin API", "Gemini"],
     },
     {

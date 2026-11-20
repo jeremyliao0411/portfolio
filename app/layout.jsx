@@ -7,9 +7,13 @@ import "@fontsource/geist-sans/500.css";
 import "@fontsource/geist-sans/600.css";
 import "./globals.css";
 import "./premium.css";
+import "./tweaks.css";
 import { profile } from "./content";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import TweakPanel from "./components/TweakPanel";
+
+const SHOW_TWEAKS = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_TWEAKS === "1";
 
 export const metadata = {
   metadataBase: new URL("https://jeremyliao.vercel.app"),
@@ -28,6 +32,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        {SHOW_TWEAKS && <TweakPanel />}
       </body>
     </html>
   );
