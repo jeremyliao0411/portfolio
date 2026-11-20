@@ -14,9 +14,9 @@ const EASE = {
 
 const DEFAULTS = {
   headFont: "Geist Sans", bodyFont: "Geist Sans",
-  h1Size: 68, h1Weight: 500, h1Track: -0.038, h1Lead: 1.04,
+  h1Size: 84, h1Weight: 600, h1Track: -0.045, h1Lead: 1.04,
   h2Size: 38, h2Weight: 500, bodySize: 17, bodyLead: 1.6,
-  width: 1120, heroPad: 104, split: 51, gap: 56,
+  width: 1360, heroPad: 104, split: 56, gap: 72,
   accent: "#8b9cff", canvas: "#07080b", ink: "#f3f5f8", muted: "#8b93a0", hair: "#1d2129",
   glow: "#6c7cff", glow2: "#38bdd0", glowAmt: 1, pattern: "none",
   btnStyle: "white", btnRadius: 999, btnHeight: 46,
@@ -25,7 +25,7 @@ const DEFAULTS = {
 
 const PRESETS = {
   "Current": {},
-  "Wide & bold": { width: 1360, h1Size: 84, h1Weight: 600, h1Track: -0.045, split: 56, gap: 72 },
+  "Old (1120)": { width: 1120, h1Size: 68, h1Weight: 500, h1Track: -0.038, split: 51, gap: 56 },
   "Linear": { headFont: "Inter", bodyFont: "Inter", h1Size: 64, h1Track: -0.032, accent: "#5e6ad2", canvas: "#08090a", glow: "#5e6ad2", glow2: "#3b4bd8", glowAmt: 0.45, pattern: "grid", btnRadius: 8, btnHeight: 42, width: 1240 },
   "Stripe glow": { accent: "#a78bfa", glow: "#7c5cff", glow2: "#22d3ee", glowAmt: 1.9, btnStyle: "accent", h1Weight: 600, width: 1280 },
   "Editorial": { headFont: "Instrument Serif", h1Size: 92, h1Weight: 400, h1Track: -0.02, h1Lead: 1.0, h2Weight: 400, accent: "#e6e8ee", glow: "#ffffff", glow2: "#9aa3b5", glowAmt: 0.35, btnStyle: "outline", btnRadius: 4, width: 1280 },
@@ -146,6 +146,7 @@ export default function TweakPanel() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
+    if (new URLSearchParams(location.search).has("clean")) setOpen(false);
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
       if (saved) { setS({ ...DEFAULTS, ...saved.s }); setPreset(saved.preset || "Custom"); }

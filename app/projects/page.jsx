@@ -19,7 +19,7 @@ export default function Projects() {
           return (
             <Reveal as="article" className="pp-project" key={p.title}>
               <L href={p.link.href} className="ph-panel pp-cover" {...ext} tabIndex={-1} aria-hidden="true">
-                <Image src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} sizes="(max-width: 860px) 100vw, 1120px" />
+                <Image src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} sizes="(max-width: 860px) 100vw, 640px" />
               </L>
               <div className="pp-project-body">
                 <div>
