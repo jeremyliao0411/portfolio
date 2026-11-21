@@ -22,14 +22,14 @@ const gauss = (r) => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI
 /* TSMC: many possible demand paths fan out; one capacity level is set; paths
    that run above it (shortage) light up warm, the rest stay cool. */
 const T = (() => {
-  const r = rng(20261120), steps = 22, x0 = 46, x1 = W - 40, y0 = 318;
+  const r = rng(20261120), steps = 22, x0 = 0, x1 = W, y0 = 372;
   const paths = Array.from({ length: 34 }, () => {
     let y = y0, v = 0;
     const pts = [[x0, y0]];
     for (let k = 1; k <= steps; k++) {
-      v = 0.72 * v + gauss(r) * 6.5;
-      y += -7.2 + v * 0.7;
-      pts.push([x0 + ((x1 - x0) * k) / steps, Math.max(70, y)]);
+      v = 0.72 * v + gauss(r) * 7.5;
+      y += -9.4 + v * 0.8;
+      pts.push([x0 + ((x1 - x0) * k) / steps, Math.max(46, Math.min(H - 6, y))]);
     }
     return { pts, peak: Math.min(...pts.map((p) => p[1])) };
   });
@@ -49,17 +49,17 @@ const T = (() => {
 /* MLB: team-seasons drop in and sweep left to right, then the fitted line and
    its uncertainty band draw through the cloud. */
 const M = (() => {
-  const r = rng(720), n = 170;
-  const fit = (x) => 250 - (x - 60) * 0.16;
+  const r = rng(720), n = 230;
+  const fit = (x) => 262 - x * 0.2;
   const pts = Array.from({ length: n }, () => {
-    const x = Math.max(68, Math.min(W - 56, 200 + gauss(r) * 62 + (r() < 0.15 ? r() * 150 : 0)));
-    return { x, y: fit(x) + gauss(r) * 38, r: 1.6 + r() * 1.6 };
+    const x = Math.max(10, Math.min(W - 10, 210 + gauss(r) * 95 + (r() < 0.15 ? r() * 170 : 0)));
+    return { x, y: Math.max(48, Math.min(H - 8, fit(x) + gauss(r) * 52)), r: 1.6 + r() * 1.8 };
   }).sort((a, b) => a.x - b.x);
   pts.forEach((p, i) => { p.delay = (i / n) * 0.75; });
-  const xs = [64, W - 56];
-  const band = (x) => 8 + Math.pow((x - 200) / 150, 2) * 16;
+  const xs = [0, W];
+  const band = (x) => 9 + Math.pow((x - 210) / 170, 2) * 18;
   const top = [], bot = [];
-  for (let x = xs[0]; x <= xs[1]; x += 12) { top.push([x, fit(x) - band(x)]); bot.unshift([x, fit(x) + band(x)]); }
+  for (let x = xs[0]; x <= xs[1] + 11; x += 12) { top.push([x, fit(x) - band(x)]); bot.unshift([x, fit(x) + band(x)]); }
   const bandD = [...top, ...bot].map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ") + "Z";
   return { pts, line: { x1: xs[0], y1: fit(xs[0]), x2: xs[1], y2: fit(xs[1]) }, bandD };
 })();
@@ -116,9 +116,7 @@ export function TsmcAnim() {
   const judge = clamp((ms - 2700) / 700);
   return (
     <Frame svgRef={ref} label="Illustration: many possible demand paths fan out over time; one capacity level is set, and the paths that run above it light up as shortage">
-      <text x={T.x0} y="38" className="panim-label">DEMAND SCENARIOS</text>
-      <line x1={T.x0} x2={T.x0} y1="60" y2={H - 40} className="panim-axis" />
-      <line x1={T.x0} x2={T.x1} y1={H - 40} y2={H - 40} className="panim-axis" />
+      <text x="22" y="30" className="panim-label">DEMAND SCENARIOS</text>
       {T.paths.map((p, i) => (
         <path key={i} d={p.d} pathLength="1" fill="none" strokeLinecap="round"
           stroke={p.over ? "#ff8a7a" : "var(--p-accent)"}
@@ -129,13 +127,13 @@ export function TsmcAnim() {
       <g style={{ opacity: capIn }}>
         <rect x={T.x0} y={T.cap - 9} width={T.x1 - T.x0} height="18" fill="var(--p-accent)" fillOpacity="0.10" />
         <line x1={T.x0} x2={T.x0 + (T.x1 - T.x0) * capIn} y1={T.cap} y2={T.cap} stroke="var(--p-accent)" strokeWidth="2.2" filter="url(#panim-glow)" />
-        <text x={T.x1} y={T.cap - 16} textAnchor="end" className="panim-label panim-accent">CAPACITY</text>
+        <text x={W - 22} y={T.cap - 16} textAnchor="end" className="panim-label panim-accent">CAPACITY</text>
       </g>
       <g style={{ opacity: judge }}>
-        <circle cx={T.x0 + 8} cy="72" r="3.5" fill="#ff8a7a" />
-        <text x={T.x0 + 18} y="76" className="panim-label">SHORTAGE</text>
-        <circle cx={T.x0 + 104} cy="72" r="3.5" fill="var(--p-accent)" fillOpacity="0.6" />
-        <text x={T.x0 + 114} y="76" className="panim-label">COVERED</text>
+        <circle cx="26" cy="50" r="3.5" fill="#ff8a7a" />
+        <text x="36" y="54" className="panim-label">SHORTAGE</text>
+        <circle cx="122" cy="50" r="3.5" fill="var(--p-accent)" fillOpacity="0.6" />
+        <text x="132" y="54" className="panim-label">COVERED</text>
       </g>
     </Frame>
   );
@@ -150,10 +148,8 @@ export function MlbAnim() {
   const len = Math.hypot(line.x2 - line.x1, line.y2 - line.y1);
   return (
     <Frame svgRef={ref} label="Illustration: hundreds of team-seasons drop into a cloud of payroll against wins, then a gently rising fitted line with its uncertainty band draws through it">
-      <text x="46" y="38" className="panim-label">WINS</text>
-      <text x={W - 40} y={H - 18} textAnchor="end" className="panim-label">PAYROLL →</text>
-      <line x1="46" x2="46" y1="60" y2={H - 40} className="panim-axis" />
-      <line x1="46" x2={W - 40} y1={H - 40} y2={H - 40} className="panim-axis" />
+      <text x="22" y="30" className="panim-label">WINS</text>
+      <text x={W - 22} y={H - 18} textAnchor="end" className="panim-label">PAYROLL →</text>
       {M.pts.map((p, i) => {
         const k = ease(clamp((drop - p.delay) / 0.25));
         return <circle key={i} cx={p.x} cy={-20 + (p.y + 20) * k} r={p.r} fill={k > 0.98 ? "#c2c8d1" : "var(--p-accent)"} fillOpacity={k > 0 ? 0.18 + 0.3 * k : 0} />;
@@ -161,7 +157,7 @@ export function MlbAnim() {
       <path d={M.bandD} fill="var(--p-accent)" fillOpacity={0.16 * bandIn} />
       <line {...line} stroke="var(--p-accent)" strokeWidth="2.6" strokeLinecap="round" filter="url(#panim-glow)"
         strokeDasharray={len} strokeDashoffset={len * (1 - lineIn)} />
-      <circle cx={line.x2} cy={line.y2} r="5" fill="var(--p-accent)" style={{ opacity: lineIn >= 1 ? 1 : 0, transition: "opacity .4s" }} className="panim-end" />
+      <circle cx={W - 28} cy={262 - (W - 28) * 0.2} r="5" fill="var(--p-accent)" style={{ opacity: lineIn >= 1 ? 1 : 0, transition: "opacity .4s" }} className="panim-end" />
     </Frame>
   );
 }
