@@ -172,7 +172,7 @@ export const projects = {
   },
   items: [
     {
-      cover: { src: "/tsmc/img/margin-by-era-dark.png", alt: "Chart: TSMC gross margin against fab utilization in three eras; same slope, a higher level in each era, R squared 0.78", width: 1350, height: 1088 },
+      cover: { src: "/projects/tsmc-cover.jpg", alt: "Technicians in gowns working in a yellow-lit semiconductor cleanroom", width: 1280, height: 992 },
       title: "How much should TSMC build?",
       meta: "Independent project · public data · 2026",
       problem:
@@ -182,7 +182,7 @@ export const projects = {
       link: { label: "Read the full analysis", href: "/tsmc", external: false },
     },
     {
-      cover: { src: "/mlb/img/payroll-vs-wins-dark.png", alt: "Chart: wins against payroll as a multiple of the league average for 720 MLB team-seasons; the final model's line rises about 0.72 wins per 10 percent more payroll", width: 1271, height: 797 },
+      cover: { src: "/projects/mlb-cover.jpg", alt: "Dodger Stadium at night under the lights, seen from the upper deck", width: 1280, height: 960 },
       title: "Does payroll buy wins?",
       meta: "USC team project, then my own re-analysis · 2025–2026",
       problem:
