@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footer, nav, profile } from "../content";
+import { nav, profile } from "../content";
 
 export default function SiteFooter() {
   return (
@@ -7,7 +7,6 @@ export default function SiteFooter() {
       <div className="container footer-row">
         <div>
           <strong>{profile.fullName}</strong>
-          <p>{footer.built}</p>
         </div>
         <nav aria-label="Footer">
           {nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}

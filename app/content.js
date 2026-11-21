@@ -203,6 +203,4 @@ export const contact = {
   body: "If you’re building a team in Taiwan, I’d be glad to hear what you’re working on and where I might help. Email is the fastest way to reach me.",
 };
 
-export const footer = {
-  built: "Designed and built with AI-assisted coding. Every number checked against the source data.",
-};
+
