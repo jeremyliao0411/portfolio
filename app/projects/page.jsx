@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { projects as pr } from "../content";
 import PageHead from "../components/PageHead";
 import NextRow from "../components/NextRow";
 import Reveal from "../components/Reveal";
+import ProjectAnim from "../components/ProjectAnim";
 
 export const metadata = { title: "Projects" };
 
@@ -18,8 +18,8 @@ export default function Projects() {
           const ext = p.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
           return (
             <Reveal as="article" className="pp-project" key={p.title}>
-              <L href={p.link.href} className="ph-panel pp-cover" {...ext} tabIndex={-1} aria-hidden="true">
-                <Image src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} sizes="(max-width: 860px) 100vw, 640px" />
+              <L href={p.link.href} className="ph-panel pp-cover" {...ext} tabIndex={-1}>
+                <ProjectAnim kind={p.anim} />
               </L>
               <div className="pp-project-body">
                 <div>
