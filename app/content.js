@@ -172,7 +172,7 @@ export const projects = {
   },
   items: [
     {
-      anim: "tsmc",
+      cover: { src: "/projects/tsmc-cover.jpg", alt: "Glowing demand curves rising out of a silicon wafer", width: 840, height: 586 },
       title: "How much should TSMC build?",
       meta: "Independent project · public data · 2026",
       problem:
@@ -182,7 +182,7 @@ export const projects = {
       link: { label: "Read the full analysis", href: "/tsmc", external: false },
     },
     {
-      anim: "mlb",
+      cover: { src: "/projects/mlb-cover.jpg", alt: "A glowing line climbing through translucent bars toward a trophy icon", width: 851, height: 586 },
       title: "Does payroll buy wins?",
       meta: "USC team project, then my own re-analysis · 2025–2026",
       problem:

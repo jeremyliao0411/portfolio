@@ -165,12 +165,8 @@ body:has(.ph) { background: var(--p-canvas); }
 
 .pp-projects { display: grid; gap: 96px; }
 .pp-project { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 64px; align-items: start; }
-.pp-project .pp-cover { aspect-ratio: 5 / 4; display: block; overflow: hidden; padding: 0; }
-.panim { display: block; width: 100%; height: 100%; border-radius: 22px; background: radial-gradient(120% 90% at 70% 10%, #121630 0%, var(--p-surface) 55%); box-shadow: inset 0 0 0 1px var(--p-hair); }
-.panim-axis { stroke: var(--p-hair-strong); stroke-width: 1; }
-.panim-label { font: 500 10px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.14em; fill: var(--p-ink-3); }
-.panim-accent { fill: var(--p-accent); }
-.panim-end { filter: drop-shadow(0 0 8px var(--p-accent)); }
+.pp-project .pp-cover { aspect-ratio: 10 / 7; display: block; overflow: hidden; padding: 0; }
+.pp-project .pp-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: none; }
 .pp-cover { display: block; }
 .pp-cover img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
 .pp-project-body { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 0; }
