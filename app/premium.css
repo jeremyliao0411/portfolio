@@ -196,3 +196,9 @@ body:has(.ph) { background: var(--p-canvas); }
   .pp-next { padding: 72px 0 88px; }
   .pp-contact .ph-row-text { font-size: 1.1rem; overflow-wrap: anywhere; }
 }
+
+/* Photo covers graded into the site palette: mono, darker, periwinkle wash */
+.pp-project .pp-cover { position: relative; }
+.pp-project .pp-cover img { filter: grayscale(1) contrast(1.15) brightness(0.62); }
+.pp-project .pp-cover::after { content: ""; position: absolute; inset: 10px; border-radius: 14px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(139, 156, 255, 0.28), rgba(7, 8, 11, 0.15) 55%, rgba(7, 8, 11, 0.55)); mix-blend-mode: normal; }
