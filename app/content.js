@@ -185,7 +185,7 @@ export const projects = {
       title: "Does payroll buy wins?",
       meta: "USC team project, then my own re-analysis · 2025–2026",
       problem:
-        "Our class model said yes, but its strongest predictors, attendance and Manager of the Year votes, partly follow from winning. I rebuilt it on 720 team-seasons with inflation-adjusted payroll.",
+        "Our class model said yes, but its biggest effect came from Manager of the Year votes, cast after the season. I rebuilt it on 720 team-seasons with inflation-adjusted payroll, using only what's known before Opening Day.",
       result: "+10% of league-average payroll → +0.72 wins, about $21.3M per win.",
       tags: ["Python", "statsmodels", "Regression"],
       link: { label: "Read the full analysis", href: "/mlb", external: false },
