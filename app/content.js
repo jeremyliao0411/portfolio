@@ -159,7 +159,7 @@ export const experience = {
     {
       logo: "psu",
       school: "Penn State University, Smeal College of Business",
-      degree: "B.S. Marketing, Minor in Management Information Systems · GPA 3.7 · Dean’s List",
+      degree: "B.S. Marketing, Minor in Management Information Systems · Dean’s List",
       when: "May 2023",
     },
   ],
